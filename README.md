@@ -1,4 +1,4 @@
-# Cupbox · Android QQ 机器人 1.0.0
+# Cupbox · Android QQ 机器人 1.0.1
 
 原生 Android QQ 机器人，保留 Cupbox Logo 与柔和配色，**全程强制竖屏**。重做首页、登录与设置流程，加入原 Logo 启动动画、真实下载进度、安装阶段提示和离线冷知识；内置 Ubuntu 基础环境与蓝色大肥鱼人设。1.0.0 新增关于页面、应用属性、联系方式与 GitHub 更新检查。
 
@@ -24,7 +24,7 @@
 - 优化：运行记录支持一键复制，便于反馈问题。
 - 构建：CI 显式安装 `build-tools;35.0.0`（AGP 8.7.3 默认要求），并增加并发取消、超时和产物缺失即失败。
 
-`versionCode` 从 4 升到 5。**注意：本版本换了新的发布签名，1.0.0 需要先卸载再安装**，详见下方「安装」一节。
+`versionCode` 从 4 升到 5。**注意：本版本换了新的发布签名，1.0.0 需要先卸载再安装**，详见上方「安装」一节。
 
 ## 关于、应用属性与更新
 
@@ -32,7 +32,7 @@
 
 - QQ 交流群：**638500178**，可一键复制群号。
 - GitHub：[beizilaoshi/Cupbox-Android-Qbot](https://github.com/beizilaoshi/Cupbox-Android-Qbot)，可打开项目主页或 Issues 反馈。
-- 属性显示来自已安装 APK 的版本号、构建号（当前 4）、包名、安装包大小、构建类型，以及设备 Android 版本、架构、安装时间与本机环境准备状态。复制应用信息不包含模型密钥、QQ 账号或聊天记录。
+- 属性显示来自已安装 APK 的版本号、构建号（当前 5）、包名、安装包大小、构建类型，以及设备 Android 版本、架构、安装时间与本机环境准备状态。复制应用信息不包含模型密钥、QQ 账号或聊天记录。
 - 检查更新只在点击时访问上述仓库的公开正式 Release，按数字版本比较 `v1.2.3`，不将预发布、草稿、普通提交视为新版。展示更新说明后，通过浏览器前往同一仓库发行页下载；不自动下载安装 APK。
 - 更新检查支持进度、冷知识和取消，保留上次成功检查时间；区分新版、版本相同、本地领先、暂无正式发布、限流与网络错误。API 限流时，使用同一仓库的官方最新发行页作为备用检查来源，仍不可确认时明确提示失败。仓库尚无 Release 时不会误报「已是最新版」。
 
@@ -90,7 +90,7 @@ Android 版补充了真实身份与能力边界：被问及真实身份时如实
 
 运行 `python scripts/prepare-bundles.py` 可校验或重新准备内置基础镜像；`scripts/build.ps1` 与 GitHub Actions 会自动执行。大型基础镜像作为构建输入按固定 SHA-256 获取，不写入 Git 历史；构建的 APK 仍然内置镜像。直接运行 Gradle 构建 APK 前也请执行该准备脚本。
 
-需要 JDK 17–21、Android SDK 35、Build Tools 34、Google Maven / Maven Central 网络。已提交的原生组件支持 `arm64-v8a` 与 `x86_64`，不需要本机 NDK 编译。
+需要 JDK 17–21、Android SDK 35、Build Tools 35.0.0、Google Maven / Maven Central 网络。已提交的原生组件支持 `arm64-v8a` 与 `x86_64`，不需要本机 NDK 编译。
 
 ```powershell
 ./scripts/build.ps1
